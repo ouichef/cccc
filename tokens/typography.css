@@ -1,0 +1,38 @@
+:root {
+  /* ---- Families ---- */
+  --font-display: "Anton", "Arial Narrow", sans-serif; /* condensed poster caps */
+  --font-text: "Space Grotesk", system-ui, sans-serif; /* body + UI */
+  --font-mono: "Space Grotesk", ui-monospace, monospace; /* ticket meta / labels */
+
+  /* ---- Display scale (Anton — always uppercase) ---- */
+  --type-hero: 92px;      /* hero headline */
+  --type-display-xl: 60px; /* section feature (Season Pass) */
+  --type-display: 42px;   /* section headings */
+  --type-display-sm: 38px; /* card titles (show name) */
+  --type-title: 30px;     /* sub-card titles */
+
+  /* ---- Text scale (Space Grotesk) ---- */
+  --type-lead: 19px;      /* large pull quote */
+  --type-body: 16px;      /* paragraph */
+  --type-body-sm: 14px;   /* card copy */
+  --type-label: 13px;     /* nav / button labels */
+  --type-meta: 12px;      /* fine print */
+  --type-micro: 11px;     /* ticket meta, eyebrows */
+
+  /* ---- Weights ---- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Letter spacing ---- */
+  --tracking-display: 0.005em; /* Anton at large sizes */
+  --tracking-eyebrow: 0.1em;   /* uppercase pills / eyebrows */
+  --tracking-meta: 0.16em;     /* ticket meta */
+  --tracking-nav: 0.05em;
+
+  /* ---- Line heights ---- */
+  --leading-display: 0.86;
+  --leading-tight: 1.05;
+  --leading-body: 1.6;
+}

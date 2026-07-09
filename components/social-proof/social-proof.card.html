@@ -1,0 +1,52 @@
+<!-- @dsCard group="Components" viewport="700x420" name="Review cloud & Awards" subtitle="Speech-bubble testimonials + prize rosettes" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body{margin:0;background:var(--cc-cream);font-family:var(--font-text);padding:22px}
+  .cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;margin-bottom:26px}
+  .shelf{background:var(--cc-ink);border-radius:var(--radius-block);padding:30px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic" id="app">
+  function resolveDS(){var m={};for(var k in window){try{var v=window[k];if(v&&typeof v==='object'&&(v.ReviewBubble||v.AwardRosette))Object.assign(m,v);}catch(e){}}return m;}
+  const { ReviewBubble, AwardRosette } = resolveDS();
+  function Demo(){
+    return (
+      <div>
+        <div className="cloud">
+          <ReviewBubble tone="pink" source="Google Review" tilt={-2} maxWidth={260}>&ldquo;Best show I have ever been to. Worth all my money.&rdquo;</ReviewBubble>
+          <ReviewBubble tone="ink" size="sm" tail="right" tilt={2} maxWidth={200}>&ldquo;Ten out of ten. I never knew what to expect next.&rdquo;</ReviewBubble>
+          <ReviewBubble tone="yellow" size="lg" tilt={-1} source="Yelp" maxWidth={300}>&ldquo;Wild, glamorous, unforgettable. We're already booking again.&rdquo;</ReviewBubble>
+          <ReviewBubble tone="teal" tilt={2} source="TripAdvisor" maxWidth={250}>&ldquo;A cozy, unique venue and a stellar performance.&rdquo;</ReviewBubble>
+        </div>
+        <div className="shelf">
+          <AwardRosette tone="pink" value="×3" medalLabel="Gold" caption="Best of the PNW" subcaption="'23 · '24 · '25" />
+          <AwardRosette tone="teal" value="WIN" medalLabel="Award" caption="BroadwayWorld" subcaption="Best Cabaret" />
+          <AwardRosette tone="yellow" value="★" medalLabel="Choice" caption="OpenTable" subcaption="Diners' Choice" />
+          <AwardRosette tone="cream" value="4.9" medalLabel="on Google" caption="2,000+ Reviews" subcaption="★★★★★ avg" />
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+
+<script>
+(function boot(){
+  if(!window.Babel){return setTimeout(boot,30);}
+  var src=document.getElementById('app').textContent;
+  var out=Babel.transform(src,{presets:[['react',{runtime:'classic'}]],sourceType:'script'}).code;
+  new Function(out)();
+})();
+</script>
+</body>
+</html>

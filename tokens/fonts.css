@@ -1,0 +1,5 @@
+/* Webfonts. Anton (display) + Space Grotesk (text/UI) are Google Fonts.
+   Importing the Google CSS pulls in the @font-face rules. If you need
+   self-hosted binaries, drop .woff2 files in assets/fonts/ and replace
+   this import with local @font-face rules. */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");

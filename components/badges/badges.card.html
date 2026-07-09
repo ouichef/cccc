@@ -1,0 +1,55 @@
+<!-- @dsCard group="Components" viewport="700x260" name="Badges & Stickers" subtitle="Eyebrow pills, category chips, rotated stickers" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body{margin:0;background:var(--cc-cream);font-family:var(--font-text);padding:22px}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+  .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cc-ink-060);width:100%;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic" id="app">
+  function resolveDS(){var m={};for(var k in window){try{var v=window[k];if(v&&typeof v==='object'&&(v.Button||v.Badge||v.StickerBadge))Object.assign(m,v);}catch(e){}}return m;}
+  const { Badge, StickerBadge } = resolveDS();
+  function Demo(){
+    return (
+      <div>
+        <div className="row"><span className="lbl">Category chips</span>
+          <Badge tone="pink">Matinee</Badge>
+          <Badge tone="yellow">Evening · 21+</Badge>
+          <Badge tone="teal">Up Next · October</Badge>
+          <Badge tone="ink">Sold Out</Badge>
+        </div>
+        <div className="row"><span className="lbl">Display eyebrows</span>
+          <Badge tone="yellow" display>★ Best Value · Members Save 30%</Badge>
+          <Badge tone="teal" display>★ 2,000+ Five-Star Reviews</Badge>
+        </div>
+        <div className="row"><span className="lbl">Stickers</span>
+          <StickerBadge tone="pink" rotate={4}>WATCH<br/>A TASTE</StickerBadge>
+          <StickerBadge tone="cream" rotate={-3}>SELLING FAST</StickerBadge>
+          <StickerBadge tone="teal" rotate={2}>NEW!</StickerBadge>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+
+<script>
+(function boot(){
+  if(!window.Babel){return setTimeout(boot,30);}
+  var src=document.getElementById('app').textContent;
+  var out=Babel.transform(src,{presets:[['react',{runtime:'classic'}]],sourceType:'script'}).code;
+  new Function(out)();
+})();
+</script>
+</body>
+</html>

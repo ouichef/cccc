@@ -1,0 +1,47 @@
+<!-- @dsCard group="Components" viewport="900x300" name="Section heading & Announcement bar" subtitle="Eyebrow headings + top promo ribbon" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body{margin:0;background:var(--cc-cream);font-family:var(--font-text)}
+  .pad{padding:26px 22px}
+  .ink{background:var(--cc-ink);padding:26px 22px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic" id="app">
+  function resolveDS(){var m={};for(var k in window){try{var v=window[k];if(v&&typeof v==='object'&&(v.SectionHeading||v.AnnouncementBar))Object.assign(m,v);}catch(e){}}return m;}
+  const { SectionHeading, AnnouncementBar } = resolveDS();
+  function Demo(){
+    return (
+      <div>
+        <AnnouncementBar lead="★ NEW: THE 2026 SEASON PASS" detail="Every show, all year — from $199" ctaLabel="Claim Yours →" tone="yellow" />
+        <div className="pad">
+          <SectionHeading eyebrow="★ 2,000+ Five-Star Reviews" eyebrowTone="teal">DON'T TAKE OUR WORD FOR IT</SectionHeading>
+        </div>
+        <div className="ink">
+          <SectionHeading eyebrow="No big deal, but…" eyebrowTone="yellow" onDark>WE'VE GOT A TROPHY SHELF</SectionHeading>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+
+<script>
+(function boot(){
+  if(!window.Babel){return setTimeout(boot,30);}
+  var src=document.getElementById('app').textContent;
+  var out=Babel.transform(src,{presets:[['react',{runtime:'classic'}]],sourceType:'script'}).code;
+  new Function(out)();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+:root {
+  /* ---- Spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 28px;
+  --space-7: 36px;
+  --space-8: 44px;
+  --space-9: 56px;
+
+  /* Section rhythm */
+  --section-pad-x: 40px;   /* horizontal page padding */
+  --section-pad-y: 44px;   /* vertical section padding */
+  --block-gap: 22px;       /* gap between stacked cards */
+
+  /* ---- Corner radii ---- */
+  --radius-pill: 44px;     /* buttons, chips */
+  --radius-badge: 30px;    /* eyebrow pills */
+  --radius-card: 14px;     /* show cards */
+  --radius-block: 18px;    /* feature blocks / CTA */
+  --radius-bubble: 20px;   /* review bubbles */
+  --radius-photo: 12px;    /* gallery tiles */
+}

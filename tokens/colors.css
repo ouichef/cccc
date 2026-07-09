@@ -1,0 +1,37 @@
+:root {
+  /* ---- Base palette ---- */
+  --cc-ink: #1a1633;        /* deep purple-navy — primary dark, text on light */
+  --cc-ink-panel: #2b2550;  /* raised panel / photo well on ink */
+  --cc-cream: #faf3e0;      /* warm paper — primary light surface */
+  --cc-pink: #ff3d81;       /* hot pink — primary brand accent */
+  --cc-teal: #00d6b8;       /* electric teal — secondary accent */
+  --cc-yellow: #ffd23f;     /* marquee yellow — tertiary accent / highlight */
+
+  /* Tints used in blocks & hatches */
+  --cc-ink-060: rgba(26, 22, 51, 0.6);
+  --cc-cream-070: rgba(250, 243, 224, 0.7);
+  --cc-cream-055: rgba(250, 243, 224, 0.55);
+  --cc-cream-015: rgba(250, 243, 224, 0.15);
+  --cc-pink-tint: rgba(255, 61, 129, 0.25);
+  --cc-teal-tint: rgba(0, 214, 184, 0.2);
+  --cc-yellow-tint: rgba(255, 210, 63, 0.2);
+
+  /* ---- Semantic aliases ---- */
+  --surface-page: var(--cc-cream);
+  --surface-ink: var(--cc-ink);
+  --surface-card: var(--cc-ink);       /* show cards / CTAs sit on ink */
+  --surface-panel: var(--cc-ink-panel);
+
+  --text-on-light: var(--cc-ink);
+  --text-on-dark: var(--cc-cream);
+  --text-muted-dark: var(--cc-cream-070);
+
+  --accent-primary: var(--cc-pink);
+  --accent-secondary: var(--cc-teal);
+  --accent-highlight: var(--cc-yellow);
+
+  --star-color: var(--cc-yellow);
+
+  /* Perforation / dashed ticket edge */
+  --ticket-perf: rgba(250, 243, 224, 0.35);
+}

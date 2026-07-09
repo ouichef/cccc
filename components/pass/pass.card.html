@@ -1,0 +1,44 @@
+<!-- @dsCard group="Components" viewport="460x420" name="SeasonPassCard" subtitle="Tiered Season-Pass purchase card" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body{margin:0;background:var(--cc-pink);font-family:var(--font-text);padding:26px}
+  #root{max-width:380px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic" id="app">
+  function resolveDS(){var m={};for(var k in window){try{var v=window[k];if(v&&typeof v==='object'&&(v.SeasonPassCard||v.Button))Object.assign(m,v);}catch(e){}}return m;}
+  const { SeasonPassCard } = resolveDS();
+  function Demo(){
+    return (
+      <SeasonPassCard
+        tiers={[
+          { name:"SOLO", detail:"1 seat, every show", price:"$199" },
+          { name:"DUO", detail:"2 seats, date-night ready", price:"$349", highlight:true, tag:"MOST POPULAR" },
+        ]}
+        ctaLabel="Get the Pass"
+        footnote="Pays for itself in 3 shows" />
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+
+<script>
+(function boot(){
+  if(!window.Babel){return setTimeout(boot,30);}
+  var src=document.getElementById('app').textContent;
+  var out=Babel.transform(src,{presets:[['react',{runtime:'classic'}]],sourceType:'script'}).code;
+  new Function(out)();
+})();
+</script>
+</body>
+</html>

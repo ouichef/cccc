@@ -1,0 +1,56 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Button" subtitle="Pill CTA — colors, sizes, states" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body{margin:0;background:var(--cc-cream);font-family:var(--font-text);padding:22px}
+  .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px}
+  .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cc-ink-060);width:100%;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic" id="app">
+  function resolveDS(){var m={};for(var k in window){try{var v=window[k];if(v&&typeof v==='object'&&(v.Button||v.TicketStub||v.ReviewBubble||v.SectionHeading))Object.assign(m,v);}catch(e){}}return m;}
+  const { Button } = resolveDS();
+  function Demo(){
+    return (
+      <div>
+        <div className="row"><span className="lbl">Colors (solid)</span>
+          <Button color="pink">Buy Tickets</Button>
+          <Button color="teal" arrow>Get the Pass</Button>
+          <Button color="yellow">Join Waitlist</Button>
+          <Button color="cream">Reserve</Button>
+          <Button color="ink">Menus</Button>
+        </div>
+        <div className="row"><span className="lbl">Outline</span>
+          <Button color="ink" variant="outline">Watch Trailer</Button>
+          <Button color="pink" variant="outline" arrow>See Shows</Button>
+        </div>
+        <div className="row"><span className="lbl">Sizes</span>
+          <Button color="teal" size="sm">Small</Button>
+          <Button color="teal" size="md">Medium</Button>
+          <Button color="teal" size="lg" arrow>Large</Button>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+
+<script>
+(function boot(){
+  if(!window.Babel){return setTimeout(boot,30);}
+  var src=document.getElementById('app').textContent;
+  var out=Babel.transform(src,{presets:[['react',{runtime:'classic'}]],sourceType:'script'}).code;
+  new Function(out)();
+})();
+</script>
+</body>
+</html>

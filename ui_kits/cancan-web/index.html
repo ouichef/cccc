@@ -1,0 +1,337 @@
+<!-- @dsCard group="Can Can Web" viewport="1200x820" name="Can Can — marketing site" subtitle="Home · Season Pass · Show Detail (interactive)" -->
+<!-- @startingPoint section="Can Can Web" subtitle="Full playful cabaret marketing site" viewport="1200x820" -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Can Can — Culinary Cabaret</title>
+<link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body{margin:0;background:var(--cc-cream);font-family:var(--font-text);color:var(--cc-ink)}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;background:var(--cc-cream)}
+  .navlink{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;background:none;border:none;color:inherit;font-family:var(--font-text);padding:0}
+  .navlink:hover{color:var(--cc-pink)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel-classic" id="app">
+function resolveDS(){var m={};for(var k in window){try{var v=window[k];if(v&&typeof v==='object'&&(v.Button||v.TicketStub||v.SeasonPassCard||v.ReviewBubble))Object.assign(m,v);}catch(e){}}return m;}
+const { Button, Badge, StickerBadge, TicketStub, SeasonPassCard, ReviewBubble, AwardRosette, SectionHeading, AnnouncementBar } = resolveDS();
+const { useState } = React;
+
+const PAD = { padding: "0 40px" };
+const hatch = { pink:"var(--hatch-pink)", teal:"var(--hatch-teal)", yellow:"var(--hatch-yellow)" };
+
+function Nav({ go, page }) {
+  const items = [["home","Shows"],["pass","Season Pass"],["show","Menus"],["home","Bistro"],["home","Visit"]];
+  return (
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"18px 40px",background:"var(--cc-ink)",color:"var(--cc-cream)"}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,cursor:"pointer"}} onClick={()=>go("home")}>
+        <div style={{width:38,height:38,borderRadius:"50%",background:"var(--cc-pink)",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"var(--font-display)",fontSize:16,color:"var(--cc-ink)"}}>CC</div>
+        <span style={{fontFamily:"var(--font-display)",fontSize:20,letterSpacing:".03em"}}>CAN CAN</span>
+      </div>
+      <div style={{display:"flex",gap:24}}>
+        {items.map((it,i)=><button key={i} className="navlink" onClick={()=>go(it[0])}>{it[1]}</button>)}
+      </div>
+      <Button color="teal" size="sm" onClick={()=>go("pass")} as="button">GET TICKETS</Button>
+    </div>
+  );
+}
+
+function Hero({ go }) {
+  return (
+    <div style={{position:"relative",height:580,overflow:"hidden",background:"var(--cc-ink-panel)",backgroundImage:"var(--hatch-pink)",display:"flex",alignItems:"flex-end"}}>
+      <span style={{position:"absolute",top:22,left:40,font:"600 12px var(--font-mono)",letterSpacing:".1em",color:"rgba(255,210,63,.7)"}}>[ full-bleed show photo — performers mid-number, 1200×580 ]</span>
+      <div style={{position:"absolute",top:"48%",left:"50%",transform:"translate(-50%,-60%)",width:88,height:88,borderRadius:"50%",background:"rgba(255,210,63,.95)",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"var(--shadow-float)",cursor:"pointer"}}><span style={{fontSize:26,color:"var(--cc-ink)",marginLeft:5}}>▶</span></div>
+      <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,rgba(26,22,51,.25) 0%,transparent 32%,rgba(26,22,51,.88) 100%)"}}></div>
+      <div style={{position:"absolute",top:32,right:36}}><StickerBadge tone="pink" rotate={4}>WATCH<br/>A TASTE</StickerBadge></div>
+      <div style={{position:"relative",padding:"0 40px 44px",width:"100%"}}>
+        <div style={{marginBottom:18,transform:"rotate(-1.5deg)",display:"inline-block"}}><Badge tone="yellow" display>★ Award-Winning Dinner Theatre</Badge></div>
+        <h1 style={{fontFamily:"var(--font-display)",fontSize:92,lineHeight:.86,margin:0,color:"var(--cc-cream)",textShadow:"var(--text-shadow-poster)"}}>SEE IT TO<br/>BELIEVE IT</h1>
+        <div style={{display:"flex",gap:14,marginTop:24}}>
+          <Button color="teal" size="lg" onClick={()=>go("show")} as="button">BUY TICKETS</Button>
+          <Button color="cream" variant="outline" size="lg" as="button" style={{color:"var(--cc-cream)",borderColor:"rgba(250,243,224,.6)"}}>▶ WATCH TRAILER</Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PassBlock({ go }) {
+  return (
+    <div style={{background:"var(--cc-pink)",padding:"46px 40px",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",top:-50,right:-30,width:220,height:220,borderRadius:"50%",background:"var(--cc-yellow)",opacity:.9}}></div>
+      <div style={{position:"absolute",bottom:-60,right:180,width:120,height:120,borderRadius:"50%",background:"var(--cc-teal)",opacity:.85}}></div>
+      <div style={{position:"relative",display:"grid",gridTemplateColumns:"1.1fr .9fr",gap:36,alignItems:"center"}}>
+        <div>
+          <div style={{marginBottom:16}}><Badge tone="ink" display>★ Best Value · Members Save 30%</Badge></div>
+          <h2 style={{fontFamily:"var(--font-display)",fontSize:60,lineHeight:.9,margin:"0 0 14px",color:"var(--cc-cream)",textShadow:"var(--text-shadow-poster-ink)"}}>THE 2026<br/>SEASON PASS</h2>
+          <p style={{fontSize:16,fontWeight:500,lineHeight:1.6,color:"var(--cc-ink)",margin:"0 0 22px",maxWidth:440}}>One pass, every production all year — Spectacular, Lola, Zombie Cheerleaders &amp; more. Priority seating, no booking fees, and a standing invite to opening nights.</p>
+          <ul style={{listStyle:"none",padding:0,margin:0,display:"grid",gridTemplateColumns:"1fr 1fr",gap:"10px 20px"}}>
+            {["Every show, all year","Priority seating","No booking fees","Bring-a-guest nights"].map((t,i)=>(
+              <li key={i} style={{display:"flex",alignItems:"center",gap:8,fontWeight:600,fontSize:14,color:"var(--cc-ink)"}}><span style={{color:"var(--cc-teal)",fontSize:18}}>✓</span> {t}</li>
+            ))}
+          </ul>
+        </div>
+        <SeasonPassCard
+          tiers={[
+            { name:"SOLO", detail:"1 seat, every show", price:"$199" },
+            { name:"DUO", detail:"2 seats, date-night ready", price:"$349", highlight:true, tag:"MOST POPULAR" },
+          ]}
+          ctaLabel="Get the Pass" footnote="Pays for itself in 3 shows" href="#" />
+      </div>
+    </div>
+  );
+}
+
+function WhatsPlaying({ go }) {
+  return (
+    <div style={{padding:"44px 40px 20px"}}>
+      <SectionHeading>WHAT'S PLAYING</SectionHeading>
+      <div style={{display:"flex",flexDirection:"column",gap:22}}>
+        <div onClick={()=>go("show")} style={{cursor:"pointer"}}>
+          <TicketStub title="SPECTACULAR" badge="Matinee" badgeTone="pink" hatch="pink" meta="ADMIT ONE · THU–SUN" photoLabel="[ Spectacular still ]" blurb="The greatest-hits revue. Your gateway to cabaret." />
+        </div>
+        <div onClick={()=>go("show")} style={{cursor:"pointer"}}>
+          <TicketStub title="LOLA" badge="Evening · 21+" badgeTone="yellow" hatch="teal" accent="pink" meta="ADMIT ONE · LATE NIGHT" photoLabel="[ Lola still ]" blurb="The flagship late-night blowout with full dinner." />
+        </div>
+        <TicketStub title="ZOMBIE CHEERLEADERS FROM HELL" mode="waitlist" badge="Up Next · October" badgeTone="yellow" hatch="yellow" sticker="SELLING FAST" meta="JOIN THE LINE · NOT YET ON SALE" photoLabel="[ Zombie Cheerleaders still ]" blurb="A cult-favorite Halloween spectacle. Get first dibs before tickets drop." />
+      </div>
+      <div style={{marginTop:22,display:"flex",alignItems:"center",gap:18,background:"var(--cc-ink)",border:"2px dashed var(--cc-yellow)",borderRadius:"var(--radius-card)",padding:"18px 24px"}}>
+        <div style={{fontFamily:"var(--font-display)",fontSize:15,color:"var(--cc-yellow)",letterSpacing:".04em"}}>WANT IT ALL?</div>
+        <div style={{flex:1,color:"rgba(250,243,224,.8)",fontWeight:500,fontSize:14}}>The Season Pass gets you into every show above — and everything else in 2026.</div>
+        <Button color="yellow" size="sm" arrow onClick={()=>go("pass")} as="button">SEE PASS OPTIONS</Button>
+      </div>
+    </div>
+  );
+}
+
+function Gallery() {
+  const tiles = [["pink",true],["teal",false],["yellow",false],["yellow",false],["pink",false]];
+  return (
+    <div style={{background:"var(--cc-teal)",padding:40}}>
+      <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",marginBottom:18}}>
+        <h2 style={{fontFamily:"var(--font-display)",fontSize:32,margin:0,color:"var(--cc-ink)"}}>A TASTE OF THE ROOM</h2>
+        <a href="#" style={{textDecoration:"none",fontWeight:700,fontSize:13,textTransform:"uppercase",letterSpacing:".08em",color:"var(--cc-ink)",borderBottom:"2px solid var(--cc-ink)",paddingBottom:2}}>Full gallery →</a>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr",gridTemplateRows:"130px 130px",gap:12}}>
+        {tiles.map((t,i)=>(
+          <div key={i} style={{gridRow:i===0?"span 2":"auto",borderRadius:"var(--radius-photo)",background:"var(--cc-ink)",backgroundImage:hatch[t[0]],display:"flex",alignItems:"center",justifyContent:"center",color:"rgba(250,243,224,.5)",font:"600 11px var(--font-mono)"}}>{t[1]?"[ photo ]":""}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TrophyShelf() {
+  return (
+    <div style={{margin:"40px 40px 0",background:"var(--cc-ink)",borderRadius:"var(--radius-block)",padding:"44px 40px",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",top:-40,right:-30,width:150,height:150,borderRadius:"50%",background:"var(--cc-pink)",opacity:.28}}></div>
+      <SectionHeading eyebrow="No big deal, but…" eyebrowTone="yellow" onDark>WE'VE GOT A TROPHY SHELF</SectionHeading>
+      <div style={{position:"relative",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
+        <AwardRosette tone="pink" value="×3" medalLabel="Gold" caption="Best of the PNW" subcaption="'23 · '24 · '25" />
+        <AwardRosette tone="teal" value="WIN" medalLabel="Award" caption="BroadwayWorld" subcaption="Best Cabaret" />
+        <AwardRosette tone="yellow" value="★" medalLabel="Choice" caption="OpenTable" subcaption="Diners' Choice" />
+        <AwardRosette tone="cream" value="4.9" medalLabel="on Google" caption="2,000+ Reviews" subcaption="★★★★★ avg" />
+      </div>
+    </div>
+  );
+}
+
+function ReviewCloud() {
+  return (
+    <div style={{padding:"48px 40px 20px"}}>
+      <SectionHeading eyebrow="★ 2,000+ Five-Star Reviews" eyebrowTone="teal">DON'T TAKE OUR WORD FOR IT</SectionHeading>
+      <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",gap:18,maxWidth:1040,margin:"0 auto"}}>
+        <ReviewBubble tone="pink" source="Google Review" tilt={-2} maxWidth={300}>&ldquo;Best show I have ever been to. Worth all my money.&rdquo;</ReviewBubble>
+        <ReviewBubble tone="ink" size="sm" tail="right" tilt={2} maxWidth={220}>&ldquo;Ten out of ten. I never knew what to expect next.&rdquo;</ReviewBubble>
+        <ReviewBubble tone="yellow" size="lg" tilt={-1} source="Yelp Review" maxWidth={340}>&ldquo;Wild, glamorous, unforgettable. We're already booking again.&rdquo;</ReviewBubble>
+        <ReviewBubble tone="teal" tilt={2} source="TripAdvisor" maxWidth={290}>&ldquo;A cozy, unique venue and a stellar, wild performance.&rdquo;</ReviewBubble>
+        <ReviewBubble tone="cream" size="sm" tilt={-2.5} maxWidth={230}>&ldquo;The costumes, the dancing, the singing — all of it!&rdquo;</ReviewBubble>
+        <ReviewBubble tone="pink" tilt={1.5} maxWidth={250}>&ldquo;Our whole bachelorette group is obsessed.&rdquo;</ReviewBubble>
+      </div>
+    </div>
+  );
+}
+
+function CTA({ go }) {
+  return (
+    <div style={{margin:"36px 40px 40px",background:"var(--cc-ink)",borderRadius:"var(--radius-block)",padding:46,textAlign:"center",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",top:-30,left:-30,width:140,height:140,borderRadius:"50%",background:"var(--cc-pink)",opacity:.4}}></div>
+      <div style={{position:"absolute",bottom:-40,right:-20,width:160,height:160,borderRadius:"50%",background:"var(--cc-teal)",opacity:.4}}></div>
+      <div style={{position:"relative"}}>
+        <h2 style={{fontFamily:"var(--font-display)",fontSize:50,color:"var(--cc-yellow)",margin:"0 0 8px"}}>COME SEE FOR YOURSELF</h2>
+        <p style={{color:"rgba(250,243,224,.75)",fontWeight:500,margin:"0 0 24px"}}>Thu–Sun · 5PM to close · 95 Pine St, Pike Place Market</p>
+        <div style={{display:"flex",gap:14,justifyContent:"center"}}>
+          <Button color="cream" size="lg" onClick={()=>go("show")} as="button">GRAB TICKETS</Button>
+          <Button color="yellow" size="lg" onClick={()=>go("pass")} as="button">GET SEASON PASS</Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Footer() {
+  const cols = [["EXPERIENCE",["Shows & Tickets","Season Pass","Dinner Menus","The Bistro & Bar","Private Events"]],["VISIT",["95 Pine Street","Pike Place Market","Seattle, WA 98101","Thu–Sun · 5PM–Close"]],["CONNECT",["info@thecancan.com","(206) 652-0832","Careers","Gift Cards"]]];
+  return (
+    <div style={{background:"var(--cc-ink)",color:"var(--cc-cream)",padding:"48px 40px 30px"}}>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:24,paddingBottom:34,marginBottom:34,borderBottom:"1px solid rgba(250,243,224,.15)",flexWrap:"wrap"}}>
+        <div>
+          <div style={{fontFamily:"var(--font-display)",fontSize:26,color:"var(--cc-yellow)"}}>DON'T MISS A SHOW</div>
+          <div style={{color:"rgba(250,243,224,.7)",fontWeight:500,fontSize:14,marginTop:4}}>New productions, opening nights &amp; the occasional secret. No spam, promise.</div>
+        </div>
+        <div style={{display:"flex",gap:10}}>
+          <input placeholder="you@email.com" style={{border:"none",borderRadius:"var(--radius-pill)",padding:"14px 22px",fontFamily:"var(--font-text)",fontSize:14,fontWeight:500,width:240,background:"var(--cc-cream)",color:"var(--cc-ink)"}}/>
+          <Button color="pink" size="md" as="button" style={{color:"var(--cc-cream)"}}>SIGN ME UP</Button>
+        </div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1.6fr 1fr 1fr 1fr",gap:30}}>
+        <div>
+          <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16}}>
+            <div style={{width:40,height:40,borderRadius:"50%",background:"var(--cc-pink)",display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"var(--font-display)",fontSize:16,color:"var(--cc-ink)"}}>CC</div>
+            <span style={{fontFamily:"var(--font-display)",fontSize:22}}>CAN CAN</span>
+          </div>
+          <p style={{color:"rgba(250,243,224,.6)",fontSize:14,lineHeight:1.7,margin:"0 0 16px",maxWidth:280}}>Seattle's award-winning culinary cabaret, tucked beneath Pike Place Market since 2007.</p>
+          <div style={{display:"flex",gap:10}}>{["IG","FB","TT","YT"].map(s=><span key={s} style={{width:36,height:36,borderRadius:"50%",background:"rgba(250,243,224,.1)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:13}}>{s}</span>)}</div>
+        </div>
+        {cols.map((c,i)=>(
+          <div key={i}>
+            <div style={{fontFamily:"var(--font-display)",fontSize:13,letterSpacing:".1em",color:"var(--cc-yellow)",marginBottom:14}}>{c[0]}</div>
+            <div style={{display:"flex",flexDirection:"column",gap:10,fontSize:14,color:"rgba(250,243,224,.72)"}}>{c[1].map((x,j)=><span key={j}>{x}</span>)}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:36,paddingTop:20,borderTop:"1px solid rgba(250,243,224,.15)",fontSize:12,color:"rgba(250,243,224,.45)",flexWrap:"wrap",gap:10}}>
+        <span>© 2026 The Can Can. All rights reserved.</span>
+        <div style={{display:"flex",gap:20}}><span>Privacy</span><span>Terms</span><span>Accessibility</span></div>
+      </div>
+    </div>
+  );
+}
+
+function Home({ go }) {
+  return (
+    <div>
+      <AnnouncementBar lead="★ NEW: THE 2026 SEASON PASS" detail="Every show, all year — from $199" ctaLabel="Claim Yours →" tone="yellow" />
+      <Nav go={go} page="home" />
+      <Hero go={go} />
+      <PassBlock go={go} />
+      <WhatsPlaying go={go} />
+      <Gallery />
+      <TrophyShelf />
+      <ReviewCloud />
+      <CTA go={go} />
+      <Footer />
+    </div>
+  );
+}
+
+function SeasonPass({ go }) {
+  return (
+    <div>
+      <AnnouncementBar lead="★ THE 2026 SEASON PASS" detail="Every show, all year" ctaLabel="Back to site →" tone="teal" />
+      <Nav go={go} page="pass" />
+      <div style={{background:"var(--cc-ink)",padding:"64px 40px",textAlign:"center",position:"relative",overflow:"hidden"}}>
+        <div style={{position:"absolute",top:-40,left:-30,width:180,height:180,borderRadius:"50%",background:"var(--cc-pink)",opacity:.3}}></div>
+        <div style={{position:"absolute",bottom:-50,right:-20,width:200,height:200,borderRadius:"50%",background:"var(--cc-teal)",opacity:.25}}></div>
+        <div style={{position:"relative"}}>
+          <div style={{marginBottom:16,display:"inline-block"}}><Badge tone="yellow" display>★ Members Save 30%</Badge></div>
+          <h1 style={{fontFamily:"var(--font-display)",fontSize:76,lineHeight:.88,margin:"0 0 14px",color:"var(--cc-cream)",textShadow:"var(--text-shadow-poster)"}}>ONE PASS.<br/>EVERY SHOW.</h1>
+          <p style={{color:"rgba(250,243,224,.75)",fontWeight:500,fontSize:18,maxWidth:520,margin:"0 auto"}}>The whole 2026 season, all year long. Priority seats, no fees, and a standing invite to every opening night.</p>
+        </div>
+      </div>
+      <div style={{padding:"48px 40px",display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24,alignItems:"start"}}>
+        <SeasonPassCard eyebrow="Solo" tiers={[{name:"SOLO",detail:"1 seat, every show",price:"$199"}]} ctaLabel="Get Solo" ctaColor="teal" footnote="Pays for itself in 3 shows" />
+        <SeasonPassCard eyebrow="Duo" tiers={[{name:"DUO",detail:"2 seats, date-night ready",price:"$349",highlight:true,tag:"MOST POPULAR"}]} ctaLabel="Get Duo" ctaColor="pink" footnote="Best for couples" />
+        <SeasonPassCard eyebrow="Crew" tiers={[{name:"CREW",detail:"4 seats, bring the party",price:"$629"}]} ctaLabel="Get Crew" ctaColor="yellow" footnote="Bachelorette-approved" />
+      </div>
+      <div style={{padding:"0 40px 20px"}}>
+        <SectionHeading eyebrow="Every perk">WHAT'S INCLUDED</SectionHeading>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:16}}>
+          {[["Every show","All 2026 productions, as many times as you like."],["Priority seating","Best tables, booked before general release."],["Zero fees","No per-ticket booking charges, ever."],["Guest nights","Bring a +1 free on select evenings."]].map((p,i)=>(
+            <div key={i} style={{background:"var(--cc-ink)",borderRadius:"var(--radius-card)",padding:24,color:"var(--cc-cream)"}}>
+              <div style={{fontFamily:"var(--font-display)",fontSize:22,color:"var(--cc-yellow)",marginBottom:8}}>{p[0]}</div>
+              <div style={{fontSize:14,color:"rgba(250,243,224,.7)",lineHeight:1.5}}>{p[1]}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <ReviewCloud />
+      <CTA go={go} />
+      <Footer />
+    </div>
+  );
+}
+
+function ShowDetail({ go }) {
+  return (
+    <div>
+      <AnnouncementBar lead="★ NOW SHOWING · LOLA 2026" detail="Thu–Sun · Late Night" ctaLabel="Back to site →" tone="pink" />
+      <Nav go={go} page="show" />
+      <div style={{position:"relative",height:460,overflow:"hidden",background:"var(--cc-ink-panel)",backgroundImage:"var(--hatch-teal)",display:"flex",alignItems:"flex-end"}}>
+        <span style={{position:"absolute",top:22,left:40,font:"600 12px var(--font-mono)",letterSpacing:".1em",color:"rgba(0,214,184,.7)"}}>[ Lola hero still — 1200×460 ]</span>
+        <div style={{position:"absolute",inset:0,background:"linear-gradient(180deg,transparent 30%,rgba(26,22,51,.9) 100%)"}}></div>
+        <div style={{position:"relative",padding:"0 40px 40px"}}>
+          <div style={{marginBottom:14,display:"inline-block"}}><Badge tone="yellow">Evening · 21+</Badge></div>
+          <h1 style={{fontFamily:"var(--font-display)",fontSize:88,lineHeight:.86,margin:0,color:"var(--cc-cream)",textShadow:"var(--text-shadow-poster)"}}>LOLA 2026</h1>
+        </div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1.5fr 1fr",gap:36,padding:"44px 40px"}}>
+        <div>
+          <div style={{fontFamily:"var(--font-mono)",fontSize:11,letterSpacing:".16em",color:"var(--cc-pink)",marginBottom:10}}>ADMIT ONE · LATE NIGHT · 90 MIN</div>
+          <h2 style={{fontFamily:"var(--font-display)",fontSize:38,margin:"0 0 14px"}}>THE FLAGSHIP LATE-NIGHT AFFAIR</h2>
+          <p style={{fontSize:16,lineHeight:1.6,color:"var(--cc-ink)",maxWidth:520}}>Turn it up. Lola is the company's boldest evening — a sultry, high-voltage cabaret served alongside a full three-course dinner. Feathers, brass, and choreography an arm's length from your table.</p>
+          <p style={{fontSize:16,lineHeight:1.6,color:"rgba(26,22,51,.7)",maxWidth:520}}>Doors at 5PM. Show at 8PM. 21+ after dark.</p>
+          <div style={{display:"flex",gap:12,marginTop:20,flexWrap:"wrap"}}>
+            <Badge tone="pink">Dinner + Show</Badge><Badge tone="teal">Full Bar</Badge><Badge tone="yellow">Live Band</Badge>
+          </div>
+        </div>
+        <div style={{background:"var(--cc-ink)",borderRadius:"var(--radius-block)",padding:28,color:"var(--cc-cream)",boxShadow:"var(--shadow-card)"}}>
+          <div style={{fontFamily:"var(--font-display)",fontSize:16,letterSpacing:".06em",color:"var(--cc-yellow)",marginBottom:16}}>PICK YOUR NIGHT</div>
+          <div style={{display:"flex",flexDirection:"column",gap:10,marginBottom:18}}>
+            {[["Fri, Oct 3","8:00 PM","$89"],["Sat, Oct 4","8:00 PM","$99"],["Sun, Oct 5","7:00 PM","$79"]].map((r,i)=>(
+              <div key={i} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"12px 16px",borderRadius:10,background:"rgba(250,243,224,.06)",border:"1px solid rgba(250,243,224,.12)"}}>
+                <div><div style={{fontWeight:600,fontSize:14}}>{r[0]}</div><div style={{fontSize:12,color:"rgba(250,243,224,.55)"}}>{r[1]}</div></div>
+                <div style={{fontFamily:"var(--font-display)",fontSize:20,color:"var(--cc-teal)"}}>{r[2]}</div>
+              </div>
+            ))}
+          </div>
+          <Button color="teal" size="md" arrow as="button" style={{display:"flex",justifyContent:"center"}}>Buy Tickets</Button>
+          <div style={{textAlign:"center",marginTop:10,fontSize:12,color:"rgba(250,243,224,.55)"}}>Or see every show with the <a href="#" onClick={(e)=>{e.preventDefault();go("pass");}} style={{color:"var(--cc-yellow)"}}>Season Pass</a></div>
+        </div>
+      </div>
+      <ReviewCloud />
+      <Footer />
+    </div>
+  );
+}
+
+function App(){
+  const [page,setPage] = useState("home");
+  const go = (p)=>{ setPage(p); window.scrollTo(0,0); };
+  return (
+    <div className="wrap">
+      {page==="home" && <Home go={go}/>}
+      {page==="pass" && <SeasonPass go={go}/>}
+      {page==="show" && <ShowDetail go={go}/>}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+<script>
+(function boot(){
+  if(!window.Babel){return setTimeout(boot,30);}
+  var src=document.getElementById('app').textContent;
+  var out=Babel.transform(src,{presets:[['react',{runtime:'classic'}]],sourceType:'script'}).code;
+  new Function(out)();
+})();
+</script>
+</body>
+</html>
